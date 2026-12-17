@@ -1,0 +1,147 @@
+.divija-awards {
+  background-color: #ffffff;
+  padding: 64px 0;
+  border-top: 1px solid var(--divija-border-light, #e5e7eb);
+  width: 100%;
+}
+.divija-awards__inner {
+  max-width: var(--divija-container-wide-width, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--divija-margin-mobile, 20px);
+}
+@media screen and (min-width: 990px) {
+  .divija-awards__inner {
+    padding-inline: var(--divija-margin-desktop, 48px);
+  }
+}
+.divija-awards__header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+.divija-awards__eyebrow {
+  display: block;
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--divija-blue, #004394);
+  margin: 0 0 10px;
+}
+.divija-awards__headline {
+  font-family: var(--divija-font-display, "Cormorant Garamond", serif);
+  font-size: clamp(28px, 3.2vw, 36px);
+  line-height: 1.25;
+  font-weight: 400;
+  color: var(--divija-navy, #0b1f3a);
+  margin: 0 0 10px;
+}
+.divija-awards__subtitle {
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--divija-muted, #6b7280);
+  max-width: 600px;
+  margin: 0 auto;
+}
+.divija-awards__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+@media screen and (min-width: 640px) {
+  .divija-awards__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media screen and (min-width: 990px) {
+  .divija-awards__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+.divija-awards__cell {
+  display: flex;
+  min-width: 0;
+}
+.divija-awards__card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 24px;
+  background-color: #fafbfd;
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+.divija-awards__card:hover {
+  background-color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(11, 31, 58, 0.08);
+  border-color: rgba(0, 67, 148, 0.3);
+}
+.divija-awards__icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: var(--divija-navy, #0b1f3a);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.divija-awards__icon svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+.divija-awards__card:hover .divija-awards__icon {
+  background-color: var(--divija-blue, #004394);
+  border-color: var(--divija-blue, #004394);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+.divija-awards__pill {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background-color: #f3f4f6;
+  color: #6b7280;
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 10.5px;
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.divija-awards__title {
+  font-family: var(--divija-font-display, "Cormorant Garamond", serif);
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--divija-navy, #0b1f3a);
+  margin: 0 0 10px;
+}
+.divija-awards__text {
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #6b7280;
+  margin: 0;
+}

@@ -1,0 +1,34 @@
+/* Divija consistency layer. Loads last; uses existing --divija-* tokens. Safe to delete to revert. */
+:root{
+  --dv-h2-size:36px;--dv-h2-ls:.01em;--dv-h2-lh:1.2;
+  --dv-btn-radius:var(--divija-radius-lg,6px);--dv-btn-height:48px;
+  --dv-icon-stroke:1.5px;
+}
+@media (max-width:749px){:root{--dv-h2-size:28px}}
+
+/* 1. Section headings: one scale (36px desktop / 28px mobile), same tracking */
+.divija-craft__heading,.divija-newsletter__heading,.divija-collection__seo-heading,.divija-faq__heading,.divija-cta__heading,.divija-sfilm__heading,.divija-insta__heading,.divija-section-header__headline{
+  font-family:var(--divija-font-display);font-size:var(--dv-h2-size);font-weight:400;letter-spacing:var(--dv-h2-ls);line-height:var(--dv-h2-lh)}
+
+/* 2. Buttons: one radius, one minimum height, consistent label size */
+.button:not(.skip-to-content-link):not(.active-facets__button-inner),
+.divija-btn,.divija-btn--primary,.divija-btn--outline{border-radius:var(--dv-btn-radius)}
+.divija-btn,.divija-btn--primary,.divija-btn--outline{min-height:var(--dv-btn-height);font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.button:not(.skip-to-content-link):not(.active-facets__button-inner){min-height:var(--dv-btn-height)}
+/* icons inside buttons: even size and spacing */
+.button svg,.divija-btn svg{width:16px;height:16px;flex:none}
+
+/* 3. Icons: one stroke weight for outline icons that were 1.4 to 2px */
+.wl-heart-icon,.wl-coll-heart,.wl-heart-icon *,.wl-coll-heart *{stroke-width:var(--dv-icon-stroke)}
+.header__icon svg{width:20px;height:20px}
+
+/* 4. Palette: collapse near-duplicate greys/golds into tokens on text */
+.divija-section-header__subtitle{color:var(--divija-blue,#004394)}
+.caption,.divija-muted{color:var(--dv-grey-text,#565d69)}
+
+/* 5. Text wrapping: avoid orphan words in headings and descriptions */
+h1,h2,h3,.divija-section-header__headline{text-wrap:balance}
+p,.divija-section-header__description{text-wrap:pretty}
+
+/* 6. Product/collection images: stable square media so cards align */
+.card__inner .media{aspect-ratio:1/1}

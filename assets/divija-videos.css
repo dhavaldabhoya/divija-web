@@ -1,0 +1,266 @@
+.divija-videos {
+  background-color: var(--divija-surface, #ffffff);
+  padding: 64px 0;
+  border-top: 1px solid var(--divija-border-light, #e5e7eb);
+  width: 100%;
+}
+.divija-videos__inner {
+  max-width: var(--divija-container-wide-width, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--divija-margin-mobile, 20px);
+}
+@media screen and (min-width: 990px) {
+  .divija-videos__inner {
+    padding-inline: var(--divija-margin-desktop, 48px);
+  }
+}
+.divija-videos__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+@media screen and (min-width: 768px) {
+  .divija-videos__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media screen and (max-width: 767px) {
+  .divija-videos__grid {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--divija-margin-mobile, 20px);
+    margin-inline: calc(-1 * var(--divija-margin-mobile, 20px));
+    padding: 4px var(--divija-margin-mobile, 20px) 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .divija-videos__grid::-webkit-scrollbar {
+    display: none;
+  }
+  .divija-videos__grid > .divija-video-card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+}
+.divija-video-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.divija-video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(11, 31, 58, 0.1);
+  border-color: rgba(0, 67, 148, 0.25);
+}
+.divija-video-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--divija-surface-image, #f8fafc);
+}
+.divija-video-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.divija-video-card:hover .divija-video-card__media img {
+  transform: scale(1.05);
+}
+.divija-video-card__overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent);
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+.divija-video-card:hover .divija-video-card__overlay {
+  opacity: 0.5;
+}
+.divija-video-card__duration {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background-color: rgba(0, 0, 0, 0.65);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 2;
+}
+.divija-video-card__duration-text {
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.divija-video-card__play-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.divija-video-card__play-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--divija-blue, #004394);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  transition: all 0.3s ease;
+}
+.divija-video-card:hover .divija-video-card__play-icon {
+  background-color: var(--divija-blue, #004394);
+  color: #ffffff;
+  transform: scale(1.1);
+}
+.divija-video-card__play-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+.divija-video-card__info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  background-color: #ffffff;
+  border-top: 1px solid var(--divija-border-light, #e5e7eb);
+}
+.divija-video-card__category {
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--divija-blue, #004394);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+.divija-video-card__title {
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--divija-navy, #0b1f3a);
+  margin: 0 0 10px;
+  transition: color 0.2s ease;
+}
+.divija-video-card:hover .divija-video-card__title {
+  color: var(--divija-blue, #004394);
+}
+.divija-video-card__desc {
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--divija-muted, #6b7280);
+  font-weight: 400;
+  margin: 0 0 18px;
+}
+.divija-video-card__link {
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--divija-blue, #004394);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+.divija-video-card:hover .divija-video-card__link {
+  color: var(--divija-gold, #d0b172);
+}
+.divija-video-card__link span {
+  transition: transform 0.2s ease;
+}
+.divija-video-card:hover .divija-video-card__link span {
+  transform: translateX(4px);
+}
+.divija-video-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(11, 31, 58, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.divija-video-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.divija-video-modal__container {
+  width: 90%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  background-color: #000000;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.divija-video-modal__close {
+  position: absolute;
+  top: -42px;
+  right: 0;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+.divija-video-modal__close:hover {
+  transform: rotate(90deg);
+}
+.divija-video-modal__close svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+.divija-video-modal__iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}

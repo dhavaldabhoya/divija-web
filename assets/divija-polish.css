@@ -1,0 +1,34 @@
+/* Divija polish layer: refined luxury motion. Additive; safe to delete. */
+:root{--dv-gold:#b8923a;--dv-ease:cubic-bezier(.22,.61,.36,1)}
+/* Hero: slow cinematic zoom */
+.divija-hero__image{transform-origin:60% 40%;animation:dv-kenburns 18s var(--dv-ease) both}
+@keyframes dv-kenburns{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* Product cards: soft lift + slow image zoom */
+.card-wrapper.product-card-wrapper{transition:transform .5s var(--dv-ease),box-shadow .5s var(--dv-ease),border-color .5s var(--dv-ease)}
+@media (hover:hover){
+.card-wrapper.product-card-wrapper:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(20,30,60,.28);border-color:rgba(184,146,58,.35)}
+.card-wrapper .card__inner img{transition:transform 1.1s var(--dv-ease)}
+.card-wrapper:hover .card__inner img:first-child{transform:scale(1.05)}}
+/* Section headlines: gold underline that draws in */
+.divija-section-header__headline{position:relative}
+.divija-section-header__headline::after{content:"";display:block;width:56px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--dv-gold),transparent);transform:scaleX(0);transition:transform .9s var(--dv-ease) .2s}
+.divija-section-header.is-revealed .divija-section-header__headline::after,.divija-section-header__headline.dv-in::after{transform:scaleX(1)}
+/* Scroll progress bar */
+.dv-progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--dv-gold);z-index:9999;pointer-events:none}
+/* Shimmer on primary buttons */
+.button:not(.button--secondary){position:relative;overflow:hidden}
+.button:not(.button--secondary)::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s var(--dv-ease);pointer-events:none}
+@media (hover:hover){.button:not(.button--secondary):hover::before{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.divija-hero__image{animation:none}.card-wrapper.product-card-wrapper,.card-wrapper .card__inner img{transition:none}.dv-progress{display:none}}
+
+/* Accessibility fixes (design review items 1-3, 6) */
+:root{--dv-gold-text:#8a6a1f;--dv-grey-text:#565d69}
+.divija-craft__value-number,.divija-craft__subtitle,.divija-section-header__subtitle--gold{color:var(--dv-gold-text)!important;font-size:max(12px,.75rem)!important}
+.divija-craft__value-description,.divija-craft p{color:var(--dv-grey-text)!important}
+.divija-craft__value-description{font-size:max(13px,.8rem)!important}
+.divija-awards__pill,.divija-awards__pill *{font-size:12px!important;color:var(--dv-grey-text)!important}
+/* 44px minimum tap area for small icon links/buttons */
+.header__icon,.header a[href]:not(.header__heading-link),.footer a[href],.slider-button,.divija-wishlist,.quick-add__submit{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.footer-block__details-content a,.list-menu__item--link{min-height:44px;display:inline-flex;align-items:center}
+.divija-celebrate__badge-text{color:var(--dv-gold-text)!important}
+.footer__copyright,.footer__copyright *,.footer__content-bottom a,.divija-currency__code{color:var(--dv-grey-text)!important}

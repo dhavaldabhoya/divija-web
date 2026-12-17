@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Divija Jewels — Special Occasions: Celebrate With Divija
+   "Five Moments, One Celebration"
+   ========================================================================== */
+
+.divija-celebrate {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  --occasion-gold: #e4c58b;
+  color: var(--divija-navy, #0b1f3a);
+}
+
+.divija-celebrate--bordered {
+  border-top: 1px solid rgba(11, 31, 58, 0.08);
+}
+
+/* Full-width photographic spread, with the captions on a midnight ground. */
+.divija-celebrate__inner {
+  max-width: 2400px;
+  margin-inline: auto;
+  padding: clamp(38px, 3vw, 72px) 0 clamp(36px, 2.8vw, 64px);
+  container-type: inline-size;
+}
+
+@media (min-width: 750px) {
+  .divija-celebrate__inner {
+    padding-inline: clamp(24px, 3.4vw, 84px);
+  }
+}
+
+/* Section Header */
+.divija-celebrate__header {
+  text-align: center;
+  padding-inline: 16px;
+  margin: 0 auto 32px;
+}
+
+@media screen and (min-width: 1024px) {
+  .divija-celebrate__header {
+    margin-bottom: clamp(30px, 2vw, 46px);
+  }
+}
+
+.divija-celebrate__eyebrow-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.divija-celebrate__eyebrow-line {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background-color: var(--occasion-link, #96783e);
+}
+
+.divija-celebrate__eyebrow {
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--divija-blue, #004394);
+}
+
+.divija-celebrate__heading {
+  font-family: var(--divija-font-display, "Cormorant Garamond", serif);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--divija-navy, #0b1f3a);
+  margin: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .divija-celebrate__heading {
+    font-size: 40px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .divija-celebrate__heading {
+    font-size: clamp(46px, 3.4vw, 52px);
+  }
+}
+
+
+
+.divija-celebrate__subtitle {
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #526174;
+  margin: 10px auto 0;
+  max-width: 44ch;
+}
+
+/* Gallery Grid */
+.divija-celebrate__grid {
+  display: grid;
+  align-items: start;
+}
+
+/* Mobile (< 750px): Horizontal swipe gallery showing ~1.4 items */
+@media screen and (max-width: 749px) {
+  .divija-celebrate__grid {
+    grid-auto-flow: column;
+    grid-auto-columns: min(76%, 380px);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+    padding: 4px 16px 8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .divija-celebrate__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .divija-celebrate__card {
+    scroll-snap-align: start;
+  }
+}
+
+/* Tablet (750px - 1023px): 3 in row 1, 2 centred in row 2 */
+@media screen and (min-width: 750px) and (max-width: 1023px) {
+  .divija-celebrate__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+
+  .divija-celebrate__card:nth-child(1),
+  .divija-celebrate__card:nth-child(2),
+  .divija-celebrate__card:nth-child(3) {
+    grid-column: span 2;
+  }
+
+  .divija-celebrate__card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .divija-celebrate__card:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+}
+
+/* Extend one uninterrupted navy field across the viewport. */
+.divija-celebrate__grid {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .divija-celebrate__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(14px, 1.25vw, 32px);
+  }
+}
+
+@media (min-width: 1024px), (max-width: 749px) {
+  .divija-celebrate__inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, #081a32, #112e50 52%, #081a32);
+  }
+
+  .divija-celebrate__header {
+    position: relative;
+  }
+
+  .divija-celebrate__header::before {
+    content: "";
+    position: absolute;
+    inset: -150px -100vw -18cqw;
+    background: #fff;
+    z-index: -1;
+  }
+
+  .divija-celebrate__header {
+    isolation: isolate;
+  }
+
+  .divija-celebrate__grid,
+  .divija-celebrate__mobile-nav {
+    --occasion-ink: #fff;
+    --occasion-note: #d2dce8;
+    --occasion-link: var(--occasion-gold);
+    position: relative;
+  }
+}
+
+@media (max-width: 749px) {
+  .divija-celebrate__header::before {
+    bottom: min(-56px, max(-58cqw, -340px));
+  }
+}
+
+/* Category Item (One Accessible Anchor, No Boxed Card) */
+.divija-celebrate__card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.divija-celebrate__card:focus-visible {
+  outline: 2px solid var(--divija-blue, #004394);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px white;
+}
+
+/* Fine passe-partout around each uncropped portrait. */
+.divija-celebrate__frame {
+  position: relative;
+  padding: 3px;
+  background: white;
+  border: 1px solid #d9c7a6;
+  box-shadow: 0 6px 18px #071d3412;
+  transition: border-color 350ms ease;
+}
+
+.divija-celebrate__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #eef2f7;
+}
+
+.divija-celebrate__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+
+}
+
+.divija-celebrate__card--birthstones .divija-celebrate__image {
+  object-position: center bottom;
+  transform-origin: center bottom;
+}
+
+/* Occasion Icon with Gold Hairlines */
+.divija-celebrate__icon-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.divija-celebrate__icon-line {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background-color: rgba(184, 155, 96, 0.55);
+  transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1), background-color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.divija-celebrate__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  color: var(--occasion-link, #96783e);
+}
+
+.divija-celebrate__icon svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.divija-celebrate__icon svg * {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Category Copy & Text-Only CTA */
+.divija-celebrate__content {
+  text-align: center;
+  padding: 6px 2px 0;
+}
+
+.divija-celebrate__title {
+  font-family: var(--divija-font-display, "Cormorant Garamond", serif);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--occasion-ink, #0b1f3a);
+  margin: 0 0 6px;
+}
+
+@media screen and (min-width: 1024px) {
+  .divija-celebrate__title {
+    font-size: clamp(25px, 1.65vw, 36px);
+  }
+}
+
+.divija-celebrate__desc {
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: clamp(13px, .78vw, 16px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--occasion-note, #596575);
+  margin: 0 auto 12px;
+  max-width: 100%;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.divija-celebrate__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 3px;
+  font-family: var(--divija-font-body, "Manrope", sans-serif);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--occasion-link, #004394);
+  transition: color 200ms ease;
+}
+
+.divija-celebrate__cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  opacity: .65;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.divija-celebrate__cta-arrow {
+  display: inline-block;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover & Focus Interactions (No vertical card movement) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .divija-celebrate__card:hover .divija-celebrate__icon-line {
+    width: 28px;
+    background-color: var(--occasion-link, #96783e);
+  }
+
+  .divija-celebrate__card:hover .divija-celebrate__icon svg * {
+    stroke-dashoffset: 160;
+  }
+}
+
+@media (hover: hover) {
+  .divija-celebrate__card:hover .divija-celebrate__image {
+    transform: scale(1.018);
+  }
+
+  .divija-celebrate__card:hover .divija-celebrate__cta {
+    color: var(--occasion-ink, #0b1f3a);
+  }
+
+  .divija-celebrate__card:hover .divija-celebrate__cta::after {
+    transform: scaleX(1);
+  }
+
+  .divija-celebrate__card:hover .divija-celebrate__cta-arrow {
+    transform: translateX(4px);
+  }
+}
+
+.divija-celebrate__card:focus-visible .divija-celebrate__cta {
+  color: var(--occasion-ink, #0b1f3a);
+}
+
+.divija-celebrate__card:focus-visible .divija-celebrate__cta::after {
+  transform: scaleX(1);
+}
+
+.divija-celebrate__card:focus-visible .divija-celebrate__cta-arrow {
+  transform: translateX(4px);
+}
+
+/* Align shopping links even when one caption wraps. */
+.divija-celebrate__grid { align-items: stretch; }
+.divija-celebrate__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+.divija-celebrate__cta { margin-top: auto; }
+
+/* Mobile Progress Bar & Prev/Next Controls */
+.divija-celebrate__mobile-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px 0;
+}
+
+@media screen and (min-width: 750px) {
+  .divija-celebrate__mobile-nav {
+    display: none;
+  }
+}
+
+.divija-celebrate__progress-track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background-color: rgb(255 255 255 / 22%);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.divija-celebrate__progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 35%;
+  background-color: var(--occasion-link, #96783e);
+  border-radius: 2px;
+  transition: width 220ms ease;
+}
+
+.divija-celebrate__nav-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.divija-celebrate__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  background: transparent;
+  color: var(--occasion-ink, #0b1f3a);
+  cursor: pointer;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.divija-celebrate__nav-btn:hover:not(:disabled) {
+  border-color: var(--occasion-link, #96783e);
+  color: var(--occasion-link, #004394);
+}
+
+.divija-celebrate__nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .divija-celebrate__frame,
+  .divija-celebrate__image,
+  .divija-celebrate__icon-line,
+  .divija-celebrate__icon svg *,
+  .divija-celebrate__cta,
+  .divija-celebrate__cta::after,
+  .divija-celebrate__cta-arrow,
+  .divija-celebrate__progress-fill {
+    transition-duration: 0.01ms !important;
+  }
+
+  .divija-celebrate__card:hover .divija-celebrate__image,
+  .divija-celebrate__card:hover .divija-celebrate__cta-arrow {
+    transform: none !important;
+  }
+}

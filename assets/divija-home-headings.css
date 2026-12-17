@@ -1,0 +1,120 @@
+/* Shared homepage section typography and dividers. Loaded after the section styles. */
+#MainContent {
+  --divija-home-eyebrow-color: #004394;
+  --divija-home-heading-color: #0b1f3a;
+  --divija-home-description-color: #616873;
+  --divija-home-heading-size: 40px;
+  --divija-home-heading-line-height: 1.2;
+  --divija-home-description-size: 15px;
+  --divija-home-rule-width: 56px;
+  --divija-home-rule-height: 2px;
+  --divija-home-rule: linear-gradient(90deg, transparent, #c6a66b, transparent);
+}
+#MainContent .divija-home-eyebrow {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--divija-home-eyebrow-color);
+  font-family: var(--divija-font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+#MainContent .divija-home-heading {
+  margin: 0 0 12px;
+  color: var(--divija-home-heading-color);
+  font-family: var(--divija-font-display);
+  font-size: var(--divija-home-heading-size);
+  font-weight: 400;
+  line-height: var(--divija-home-heading-line-height);
+  letter-spacing: .01em;
+  font-style: normal;
+  text-wrap: balance;
+}
+#MainContent .divija-home-heading::after {
+  content: "";
+  display: block;
+  width: var(--divija-home-rule-width);
+  height: var(--divija-home-rule-height);
+  margin: 14px auto 0;
+  background: var(--divija-home-rule);
+  border: 0;
+  transform: none;
+  transition: none;
+}
+#MainContent .divija-home-description {
+  color: var(--divija-home-description-color);
+  font-family: var(--divija-font-body);
+  font-size: var(--divija-home-description-size);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: .015em;
+  font-style: normal;
+  margin: 0 auto;
+  max-width: 600px;
+  text-wrap: pretty;
+}
+#MainContent .divija-home-description > p { margin: 0; font: inherit; color: inherit; }
+#MainContent .divija-home-heading em { color: inherit; font-style: normal; font-weight: inherit; }
+
+/* The former decorative rules are replaced by the single common rule. */
+#MainContent .divija-craft__rule,
+#MainContent .divija-celebrate__eyebrow-line,
+#MainContent .divija-insta__divider,
+#MainContent .divija-newsletter__divider { display: none; }
+#MainContent .divija-sfilm__eyebrow::before { content: none; }
+#MainContent .divija-celebrate__eyebrow-wrap { display: block; margin: 0; }
+#MainContent .divija-craft__heading { max-width: 15em; }
+#MainContent .divija-craft__body { margin-bottom: 28px; }
+#MainContent .divija-sfilm__text { margin-bottom: 32px; }
+#MainContent .divija-insta__subheading { margin-bottom: 16px; }
+#MainContent .divija-newsletter__text { margin-bottom: 28px; }
+
+/* Preserve the editorial left alignment of split sections on wider screens. */
+#MainContent .divija-craft__heading::after,
+#MainContent .divija-eight-cs__header .divija-home-heading::after { margin-left: 0; }
+#MainContent .divija-craft__body,
+#MainContent .divija-eight-cs__header .divija-home-description { margin-left: 0; margin-right: 0; }
+@media (min-width: 640px) {
+  #MainContent .divija-awards__headline::after { margin-left: 0; }
+  #MainContent .divija-awards__subtitle { margin-inline: 0; }
+}
+@media (min-width: 990px) {
+  #MainContent .divija-sfilm__heading::after { margin-left: 0; }
+  #MainContent .divija-sfilm__text { margin-inline: 0; }
+}
+@media (max-width: 749px) {
+  #MainContent { --divija-home-heading-size: 28px; --divija-home-description-size: 14px; }
+  #MainContent .divija-home-eyebrow { font-size: 11px; }
+}
+
+/* Keep the newsletter in the same white/navy theme, including the form controls. */
+#MainContent .divija-newsletter {
+  background: #f5f8fc;
+  border-top: 1px solid #e0e7ef;
+  color: var(--divija-home-heading-color);
+}
+#MainContent .divija-newsletter__glow { display: none; }
+#MainContent .divija-newsletter__input {
+  color: var(--divija-home-heading-color);
+  background: #fff;
+  border: 1px solid #ccd9e6;
+  border-radius: 6px;
+}
+#MainContent .divija-newsletter__input::placeholder { color: #697585; }
+#MainContent .divija-newsletter__button {
+  background: #173656;
+  border-color: #173656;
+  color: #fff;
+  border-radius: 6px;
+  box-shadow: none;
+}
+#MainContent .divija-newsletter__button:hover { background: #25476b; border-color: #25476b; }
+#MainContent .divija-newsletter__input:focus,
+#MainContent .divija-newsletter__input:focus-visible,
+#MainContent .divija-newsletter__button:focus-visible { outline: 2px solid #173656; outline-offset: 2px; border-color: #173656; }
+#MainContent .divija-newsletter__note { color: #616873; }
+#MainContent .divija-newsletter__message--success { color: #173656; }
+#MainContent .divija-newsletter__message--error { color: #a1242f; }
